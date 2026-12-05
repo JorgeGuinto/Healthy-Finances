@@ -1,0 +1,277 @@
+{
+  "format": "finanzas-initialization",
+  "version": 1,
+  "batchId": "10000000-0000-4000-8000-000000000001",
+  "initializationDate": "2026-01-01",
+  "institutions": [
+    {
+      "id": "10000000-0000-4000-8000-000000000002",
+      "name": "Institución sintética"
+    }
+  ],
+  "groups": [
+    {
+      "id": "10000000-0000-4000-8000-000000000003",
+      "name": "Grupo sintético",
+      "institutionId": "10000000-0000-4000-8000-000000000002",
+      "reportedTotalCents": 150000
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "10000000-0000-4000-8000-000000000004",
+      "entityType": "income",
+      "name": "Ingreso eventual sintético",
+      "amountCents": null,
+      "reason": "Importe todavía sin confirmar; no se registra ingreso."
+    }
+  ],
+  "categories": [
+    {
+      "id": "10000000-0000-4000-8000-000000000010",
+      "name": "Gastos sintéticos",
+      "direction": "expense"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000011",
+      "name": "Compras sintéticas",
+      "direction": "expense",
+      "parentId": "10000000-0000-4000-8000-000000000010"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000012",
+      "name": "Ingreso sintético",
+      "direction": "income"
+    }
+  ],
+  "accounts": [
+    {
+      "id": "10000000-0000-4000-8000-000000000020",
+      "name": "Débito sintético",
+      "subtype": "debit",
+      "institutionId": "10000000-0000-4000-8000-000000000002",
+      "groupId": "10000000-0000-4000-8000-000000000003",
+      "openingCents": 100000,
+      "purpose": "Gastos diarios"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000021",
+      "name": "Cajita sintética",
+      "subtype": "pocket",
+      "institutionId": "10000000-0000-4000-8000-000000000002",
+      "groupId": "10000000-0000-4000-8000-000000000003",
+      "openingCents": 50000,
+      "annualRate": "8.250000",
+      "purpose": "Reserva"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000022",
+      "name": "Efectivo sintético",
+      "subtype": "cash",
+      "openingCents": 10000
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000023",
+      "name": "Ahorro sin confirmar",
+      "subtype": "savings",
+      "openingCents": null
+    }
+  ],
+  "cards": [
+    {
+      "id": "10000000-0000-4000-8000-000000000030",
+      "accountId": "10000000-0000-4000-8000-000000000031",
+      "name": "Tarjeta sintética",
+      "institutionId": "10000000-0000-4000-8000-000000000002",
+      "openingDebtCents": 60000,
+      "billedCents": 30000,
+      "unbilledCents": 0,
+      "futureCents": 30000,
+      "config": {
+        "limitCents": 200000,
+        "color": "#075e4a",
+        "annualRate": "40.5",
+        "aliases": [],
+        "status": "active"
+      }
+    }
+  ],
+  "statements": [
+    {
+      "id": "10000000-0000-4000-8000-000000000032",
+      "cardId": "10000000-0000-4000-8000-000000000030",
+      "periodStart": "2025-12-01",
+      "closingDate": "2025-12-31",
+      "dueDate": "2026-01-20",
+      "balanceCents": 30000,
+      "requiredCents": 30000,
+      "minimumCents": 1000,
+      "settledBeforeTrackingCents": 0,
+      "futureCents": 30000
+    }
+  ],
+  "installmentPlans": [
+    {
+      "id": "10000000-0000-4000-8000-000000000040",
+      "cardId": "10000000-0000-4000-8000-000000000030",
+      "categoryId": "10000000-0000-4000-8000-000000000011",
+      "amountCents": 90000,
+      "date": "2025-10-01",
+      "count": 3,
+      "firstDueDate": "2026-01-20",
+      "firstSequence": 2,
+      "billedBefore": 2,
+      "paidBefore": 1,
+      "currentBilled": true,
+      "trackedCents": 60000
+    }
+  ],
+  "debts": [
+    {
+      "id": "10000000-0000-4000-8000-000000000050",
+      "accountId": "10000000-0000-4000-8000-000000000051",
+      "direction": "receivable",
+      "remainingCents": 5000,
+      "person": "Persona A sintética",
+      "description": "Parte recuperable histórica"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000052",
+      "accountId": "10000000-0000-4000-8000-000000000053",
+      "direction": "payable",
+      "remainingCents": 10000,
+      "person": "Persona B sintética",
+      "dueDate": "2026-02-01"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "10000000-0000-4000-8000-000000000060",
+      "mode": "information",
+      "date": "2025-12-01",
+      "kind": "expense",
+      "accountId": "10000000-0000-4000-8000-000000000020",
+      "categoryId": "10000000-0000-4000-8000-000000000011",
+      "amountCents": 10000,
+      "personalCents": 5000,
+      "recoverableDebtIds": [
+        "10000000-0000-4000-8000-000000000050"
+      ],
+      "description": "Compra compartida ya incluida en saldo"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000061",
+      "mode": "information",
+      "date": "2025-12-02",
+      "kind": "expense",
+      "accountId": "10000000-0000-4000-8000-000000000020",
+      "categoryId": "10000000-0000-4000-8000-000000000011",
+      "amountCents": 3000,
+      "merchant": "Comercio sintético"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000062",
+      "mode": "information",
+      "date": "2025-12-20",
+      "kind": "expense",
+      "accountId": "10000000-0000-4000-8000-000000000031",
+      "categoryId": "10000000-0000-4000-8000-000000000011",
+      "amountCents": 30000,
+      "installmentPlanId": "10000000-0000-4000-8000-000000000040",
+      "description": "Cuota histórica pagada; no compra completa"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000063",
+      "mode": "information",
+      "date": "2025-12-15",
+      "kind": "income",
+      "categoryId": "10000000-0000-4000-8000-000000000012",
+      "amountCents": 100000
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000064",
+      "mode": "posted",
+      "date": "2026-01-02",
+      "kind": "expense",
+      "accountId": "10000000-0000-4000-8000-000000000020",
+      "categoryId": "10000000-0000-4000-8000-000000000011",
+      "amountCents": 1000
+    }
+  ],
+  "refunds": [
+    {
+      "id": "10000000-0000-4000-8000-000000000070",
+      "originalId": "10000000-0000-4000-8000-000000000061",
+      "destinationId": "10000000-0000-4000-8000-000000000020",
+      "merchant": "Comercio sintético",
+      "expectedCents": 2000,
+      "requestDate": "2025-12-30",
+      "status": "requested"
+    }
+  ],
+  "recurring": [
+    {
+      "id": "10000000-0000-4000-8000-000000000080",
+      "name": "Servicio sintético",
+      "categoryId": "10000000-0000-4000-8000-000000000011",
+      "amountCents": 1000,
+      "variable": false,
+      "frequency": "monthly",
+      "startDate": "2026-01-01",
+      "anchorDate": "2026-01-10",
+      "nextIndex": 0,
+      "accountId": "10000000-0000-4000-8000-000000000020",
+      "status": "active",
+      "reminder": true
+    }
+  ],
+  "expectedIncome": [
+    {
+      "id": "10000000-0000-4000-8000-000000000081",
+      "name": "Fuente sintética",
+      "amountCents": 100000,
+      "frequency": "semimonthly",
+      "startDate": "2026-01-01",
+      "firstDay": 15,
+      "secondDay": 31,
+      "accountId": "10000000-0000-4000-8000-000000000020",
+      "active": true
+    }
+  ],
+  "budgets": [
+    {
+      "id": "10000000-0000-4000-8000-000000000082",
+      "name": "Presupuesto sintético",
+      "month": "2026-01",
+      "limitCents": 50000,
+      "categoryIds": [
+        "10000000-0000-4000-8000-000000000010"
+      ],
+      "classification": "all",
+      "overall": false,
+      "archived": false,
+      "deleted": false
+    }
+  ],
+  "savingsTargets": [
+    {
+      "id": "10000000-0000-4000-8000-000000000083",
+      "month": "2026-01",
+      "mode": "amount",
+      "amountCents": 20000,
+      "basisPoints": 0
+    }
+  ],
+  "goals": [
+    {
+      "id": "10000000-0000-4000-8000-000000000084",
+      "name": "Meta sintética",
+      "targetCents": 100000,
+      "priority": 1,
+      "accountId": "10000000-0000-4000-8000-000000000021",
+      "mode": "earmark",
+      "allocatedCents": 40000,
+      "status": "active"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+node_modules
+dist
+pnpm-lock.yaml
+AGENTS.md
+PRODUCT_SPEC.md
+BUSINESS_RULES.md
+DATA_MODEL.md
+UI_UX_SPEC.md
+ARCHITECTURE.md
+ROADMAP.md
+TEST_CASES.md
