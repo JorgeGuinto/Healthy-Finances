@@ -8,3 +8,10 @@ coverage/
 *.tsbuildinfo
 playwright-report/
 test-results/
+
+# Private financial data
+financial_initialization*.json
+auditoria_financiera*.json
+private/
+backups/
+*.pdf
